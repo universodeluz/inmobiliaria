@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>InmueblesVE | Venta de Casas y Apartamentos en Venezuela</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: '#0f766e',
+            secondary: '#134e4a',
+            accent: '#14b8a6'
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    .property-card:hover { transform: translateY(-6px); }
+    .fade-in { animation: fadeIn 0.5s ease-in; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+  </style>
+</head>
+<body class="bg-gray-50 text-gray-800">
+
+  <!-- NAVBAR -->
+  <nav class="bg-white shadow-sm sticky top-0 z-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex justify-between h-16 items-center">
+        <div class="flex items-center gap-2">
+          <div class="w-10 h-10 bg-primary rounded-lg flex items-center justify-center">
+            <i class="fas fa-home text-white text-xl"></i>
+          </div>
+          <span class="text-2xl font-bold text-secondary">Inmuebles<span class="text-primary">VE</span></span>
+        </div>
+        <div class="hidden md:flex items-center gap-8">
+          <a href="#inicio" class="hover:text-primary font-medium">Inicio</a>
+          <a href="#propiedades" class="hover:text-primary font-medium">Propiedades</a>
+          <a href="#agentes" class="hover:text-primary font-medium">Agentes</a>
+          <a href="#contacto" class="hover:text-primary font-medium">Contacto</a>
+        </div>
+        <div class="flex items-center gap-3">
+          <button id="favoritesBtn" class="relative p-2 hover:bg-gray-100 rounded-full">
+            <i class="fas fa-heart text-xl text-gray-600"></i>
+            <span id="favCount" class="absolute -top-1 -right-1 bg-red-500 text-white text-xs w-5 h-5 rounded-full flex items-center justify-center hidden">0</span>
+          </button>
+          <a href="#contacto" class="bg-primary text-white px-5 py-2 rounded-lg hover:bg-secondary transition font-medium text-sm">
+            Publicar propiedad
+          </a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section id="inicio" class="relative bg-gradient-to-br from-secondary to-primary text-white py-20">
+    <div class="max-w-7xl mx-auto px-4 text-center">
+      <h1 class="text-4xl md:text-5xl lg:text-6xl font-bold mb-4">Venta de Inmuebles en Venezuela</h1>
+      <p class="text-lg md:text-xl text-teal-100 mb-10 max-w-2xl mx-auto">
+        Casas, apartamentos y terrenos en las mejores zonas del país. Propiedades verificadas y listas para entregar.
+      </p>
+      
+      <!-- BUSCADOR -->
+      <div class="bg-white rounded-2xl shadow-2xl p-4 md:p-6 max-w-5xl mx-auto text-left">
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+          <div>
+            <label class="text-xs font-semibold text-gray-500 uppercase">Ciudad / Zona</label>
+            <input id="searchLocation" type="text" placeholder="Ej: Caracas, Valencia, Lechería..." 
+                   class="w-full mt-1 px-4 py-3 border border-gray-200 rounded-lg focus:ring-2 focus:ring-primary outline-none text-gray-800">
+          </div>
+          <div>
+            <label class="text-xs font-semibold text-gray-500 uppercase">Tipo de inmueble</label>
+            <select id="searchType" class="w-full mt-1 px-4 py-3 border border-gray-200 rounded-lg focus:ring-2 focus:ring-primary outline-none text-gray-800">
+              <option value="">Todos</option>
+              <option value="casa">Casa</option>
+              <option value="apartamento">Apartamento</option>
+              <option value="townhouse">Townhouse</option>
+              <option value="terreno">Terreno</option>
+              <option value="local">Local comercial</option>
+            </select>
+          </div>
+          <div>
+            <label class="text-xs font-semibold text-gray-500 uppercase">Precio máximo (USD)</label>
+            <select id="searchPrice" class="w-full mt-1 px-4 py-3 border border-gray-200 rounded-lg focus:ring-2 focus:ring-primary outline-none text-gray-800">
+              <option value="">Sin límite</option>
+              <option value="30000">$30.000</option>
+              <option value="50000">$50.000</option>
+              <option value="80000">$80.000</option>
+              <option value="120000">$120.000</option>
+              <option value="200000">$200.000</option>
+              <option value="350000">$350.000</option>
+            </select>
+          </div>
+          <div class="flex items-end">
+            <button onclick="applyFilters()" class="w-full bg-primary hover:bg-secondary text-white py-3 rounded-lg font-semibold transition flex items-center justify-center gap-2">
+              <i class="fas fa-search"></i> Buscar
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ESTADÍSTICAS -->
+  <section class="bg-white py-8 border-b">
+    <div class="max-w-7xl mx-auto px-4 grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
+      <div>
+        <div class="text-3xl font-bold text-primary">1.800+</div>
+        <div class="text-gray-500 text-sm">Inmuebles disponibles</div>
+      </div>
+      <div>
+        <div class="text-3xl font-bold text-primary">950+</div>
+        <div class="text-gray-500 text-sm">Ventas concretadas</div>
+      </div>
+      <div>
+        <div class="text-3xl font-bold text-primary">120+</div>
+        <div class="text-gray-500 text-sm">Agentes activos</div>
+      </div>
+      <div>
+        <div class="text-3xl font-bold text-primary">15</div>
+        <div class="text-gray-500 text-sm">Estados del país</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROPIEDADES -->
+  <section id="propiedades" class="py-16">
+    <div class="max-w-7xl mx-auto px-4">
+      <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-8 gap-4">
+        <div>
+          <h2 class="text-3xl font-bold text-secondary">Propiedades en venta</h2>
+          <p class="text-gray-500 mt-1">Las mejores opciones del mercado venezolano</p>
+        </div>
+        <div class="flex flex-wrap gap-3">
+          <select id="filterBedrooms" onchange="applyFilters()" class="px-4 py-2 border rounded-lg text-sm">
+            <option value="">Habitaciones</option>
+            <option value="1">1+</option>
+            <option value="2">2+</option>
+            <option value="3">3+</option>
+            <option value="4">4+</option>
+          </select>
+          <select id="filterBathrooms" onchange="applyFilters()" class="px-4 py-2 border rounded-lg text-sm">
+            <option value="">Baños</option>
+            <option value="1">1+</option>
+            <option value="2">2+</option>
+            <option value="3">3+</option>
+          </select>
+          <select id="sortBy" onchange="applyFilters()" class="px-4 py-2 border rounded-lg text-sm">
+            <option value="newest">Más recientes</option>
+            <option value="price-asc">Menor precio</option>
+            <option value="price-desc">Mayor precio</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="propertyGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <!-- Las propiedades se cargan aquí -->
+      </div>
+    </div>
+  </section>
+
+  <!-- AGENTES -->
+  <section id="agentes" class="py-16 bg-white">
+    <div class="max-w-7xl mx-auto px-4">
+      <div class="text-center mb-12">
+        <h2 class="text-3xl font-bold text-secondary">Agentes destacados</h2>
+        <p class="text-gray-500 mt-2">Profesionales de confianza en todo el país</p>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <!-- Puedes cambiar estas fotos y nombres -->
+        <div class="text-center p-6 rounded-2xl hover:shadow-xl transition border">
+          <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?w=300&h=300&fit=crop" 
+               class="w-32 h-32 rounded-full mx-auto object-cover mb-4" alt="Agente">
+          <h3 class="text-xl font-bold">Carlos Mendoza</h3>
+          <p class="text-primary text-sm font-medium">Caracas y Miranda</p>
+          <p class="text-gray-500 text-sm mt-2">Especialista en residencias</p>
+        </div>
+        <div class="text-center p-6 rounded-2xl hover:shadow-xl transition border">
+          <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=300&h=300&fit=crop" 
+               class="w-32 h-32 rounded-full mx-auto object-cover mb-4" alt="Agente">
+          <h3 class="text-xl font-bold">María González</h3>
+          <p class="text-primary text-sm font-medium">Valencia y Carabobo</p>
+          <p class="text-gray-500 text-sm mt-2">Apartamentos y townhouses</p>
+        </div>
+        <div class="text-center p-6 rounded-2xl hover:shadow-xl transition border">
+          <img src="https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?w=300&h=300&fit=crop" 
+               class="w-32 h-32 rounded-full mx-auto object-cover mb-4" alt="Agente">
+          <h3 class="text-xl font-bold">Andrés Ramírez</h3>
+          <p class="text-primary text-sm font-medium">Oriente y Anzoátegui</p>
+          <p class="text-gray-500 text-sm mt-2">Inversión y playa</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACTO -->
+  <section id="contacto" class="py-16 bg-secondary text-white">
+    <div class="max-w-4xl mx-auto px-4 text-center">
+      <h2 class="text-3xl font-bold mb-4">¿Quieres vender o comprar un inmueble?</h2>
+      <p class="text-teal-100 mb-8">Déjanos tus datos y te contactamos rápidamente</p>
+      <form class="grid grid-cols-1 md:grid-cols-2 gap-4 text-left" onsubmit="event.preventDefault(); alert('¡Gracias! Te contactaremos pronto.');">
+        <input type="text" placeholder="Nombre completo" required class="px-4 py-3 rounded-lg text-gray-800 outline-none">
+        <input type="tel" placeholder="Teléfono / WhatsApp" required class="px-4 py-3 rounded-lg text-gray-800 outline-none">
+        <input type="email" placeholder="Correo electrónico" class="px-4 py-3 rounded-lg text-gray-800 outline-none">
+        <select class="px-4 py-3 rounded-lg text-gray-800 outline-none">
+          <option>Estoy interesado en...</option>
+          <option>Comprar</option>
+          <option>Vender</option>
+          <option>Alquilar</option>
+          <option>Publicar mi propiedad</option>
+        </select>
+        <textarea placeholder="Cuéntanos qué buscas o qué quieres vender" rows="3" class="md:col-span-2 px-4 py-3 rounded-lg text-gray-800 outline-none"></textarea>
+        <button type="submit" class="md:col-span-2 bg-accent hover:bg-teal-400 text-white font-semibold py-3 rounded-lg transition">
+          Enviar mensaje
+        </button>
+      </form>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="bg-gray-900 text-gray-400 py-10">
+    <div class="max-w-7xl mx-auto px-4 text-center">
+      <div class="flex items-center justify-center gap-2 text-white mb-4">
+        <div class="w-8 h-8 bg-primary rounded flex items-center justify-center"><i class="fas fa-home"></i></div>
+        <span class="text-xl font-bold">InmueblesVE</span>
+      </div>
+      <p class="text-sm mb-4">Venta de casas, apartamentos y terrenos en Venezuela</p>
+      <p class="text-xs">© 2026 InmueblesVE. Todos los derechos reservados.</p>
+    </div>
+  </footer>
+
+  <!-- MODAL -->
+  <div id="propertyModal" class="fixed inset-0 bg-black/60 z-50 hidden items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-3xl w-full max-h-[90vh] overflow-y-auto">
+      <div class="relative">
+        <img id="modalImage" src="" class="w-full h-64 md:h-80 object-cover rounded-t-2xl" alt="">
+        <button onclick="closeModal()" class="absolute top-4 right-4 w-10 h-10 bg-white rounded-full flex items-center justify-center shadow-lg">
+          <i class="fas fa-times"></i>
+        </button>
+      </div>
+      <div class="p-6">
+        <div class="flex justify-between items-start mb-3">
+          <div>
+            <h3 id="modalTitle" class="text-2xl font-bold text-secondary"></h3>
+            <p id="modalLocation" class="text-gray-500 mt-1"></p>
+          </div>
+          <div id="modalPrice" class="text-2xl font-bold text-primary"></div>
+        </div>
+        <div id="modalFeatures" class="flex flex-wrap gap-4 text-gray-600 mb-5"></div>
+        <p id="modalDescription" class="text-gray-600 leading-relaxed mb-6"></p>
+        <div class="flex gap-3">
+          <button class="flex-1 bg-primary text-white py-3 rounded-lg font-semibold hover:bg-secondary transition">
+            Contactar por WhatsApp
+          </button>
+          <button onclick="toggleFavoriteFromModal()" class="px-5 border rounded-lg hover:bg-gray-50">
+            <i class="fas fa-heart" id="modalHeart"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ============================================
+    // AQUÍ VAS A COLOCAR TUS PROPIEDADES REALES
+    // ============================================
+    const properties = [
+      {
+        id: 1,
+        title: "Casa en Urbanización Cerrada",
+        location: "El Hatillo, Caracas",
+        price: 165000,
+        type: "casa",
+        bedrooms: 4,
+        bathrooms: 3,
+        area: 280,
+        image: "https://images.unsplash.com/photo-1613490493576-7fde63acd811?w=800&h=600&fit=crop",
+        description: "Casa amplia en urbanización privada con vigilancia 24 horas. Jardín, estacionamiento para 2 vehículos y acabados de calidad."
+      },
+      {
+        id: 2,
+        title: "Apartamento con vista al mar",
+        location: "Lechería, Anzoátegui",
+        price: 95000,
+        type: "apartamento",
+        bedrooms: 3,
+        bathrooms: 2,
+        area: 145,
+        image: "https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=800&h=600&fit=crop",
+        description: "Hermoso apartamento con vista directa al mar. Excelente ubicación cerca de centros comerciales y playas."
+      },
+      {
+        id: 3,
+        title: "Townhouse en Valencia",
+        location: "San Diego, Valencia",
+        price: 78000,
+        type: "townhouse",
+        bedrooms: 3,
+        bathrooms: 2,
+        area: 160,
+        image: "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=800&h=600&fit=crop",
+        description: "Townhouse moderno en zona residencial de alta demanda. Listo para habitar."
+      },
+      {
+        id: 4,
+        title: "Apartamento en Altamira",
+        location: "Altamira, Caracas",
+        price: 145000,
+        type: "apartamento",
+        bedrooms: 3,
+        bathrooms: 2,
+        area: 168,
+        image: "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=800&h=600&fit=crop",
+        description: "Apartamento remodelado en una de las mejores zonas de Caracas. Cerca del Metro y centros comerciales."
+      },
+      {
+        id: 5,
+        title: "Casa con piscina",
+        location: "Puerto La Cruz, Anzoátegui",
+        price: 210000,
+        type: "casa",
+        bedrooms: 5,
+        bathrooms: 4,
+        area: 350,
+        image: "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=800&h=600&fit=crop",
+        description: "Espectacular casa con piscina privada, área de BBQ y jardín amplio. Ideal para familia grande."
+      },
+      {
+        id: 6,
+        title: "Terreno en zona residencial",
+        location: "Barquisimeto, Lara",
+        price: 45000,
+        type: "terreno",
+        bedrooms: 0,
+        bathrooms: 0,
+        area: 420,
+        image: "https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=800&h=600&fit=crop",
+        description: "Terreno plano listo para construir. Documentación al día y servicios cercanos."
+      }
+    ];
+
+    // El resto del código (filtros, favoritos, modal) se mantiene igual
+    let favorites = JSON.parse(localStorage.getItem('inmueblesve_favorites') || '[]');
+    let currentModalId = null;
+
+    function formatPrice(price) {
+      return new Intl.NumberFormat('es-VE', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 }).format(price);
+    }
+
+    function renderProperties(list = properties) {
+      const grid = document.getElementById('propertyGrid');
+      if (list.length === 0) {
+        grid.innerHTML = `<div class="col-span-full text-center py-16 text-gray-500">
+          <i class="fas fa-home text-5xl mb-4 opacity-30"></i>
+          <p class="text-xl">No se encontraron propiedades con esos filtros</p>
+        </div>`;
+        return;
+      }
+
+      grid.innerHTML = list.map(p => `
+        <div class="property-card bg-white rounded-2xl overflow-hidden shadow-md hover:shadow-xl transition duration-300 fade-in">
+          <div class="relative">
+            <img src="\( {p.image}" alt=" \){p.title}" class="w-full h-56 object-cover">
+            <button onclick="toggleFavorite(${p.id}, event)" class="absolute top-3 right-3 w-10 h-10 bg-white/90 rounded-full flex items-center justify-center shadow">
+              <i class="fas fa-heart ${favorites.includes(p.id) ? 'text-red-500' : 'text-gray-400'}"></i>
+            </button>
+            <span class="absolute bottom-3 left-3 bg-primary text-white text-xs font-semibold px-3 py-1 rounded-full capitalize">${p.type}</span>
+          </div>
+          <div class="p-5">
+            <h3 class="font-bold text-lg text-secondary mb-1">${p.title}</h3>
+            <p class="text-gray-500 text-sm mb-3"><i class="fas fa-map-marker-alt text-primary mr-1"></i> ${p.location}</p>
+            <div class="flex items-center gap-4 text-sm text-gray-600 mb-4">
+              ${p.bedrooms ? `<span><i class="fas fa-bed mr-1"></i> ${p.bedrooms}</span>` : ''}
+              ${p.bathrooms ? `<span><i class="fas fa-bath mr-1"></i> ${p.bathrooms}</span>` : ''}
+              <span><i class="fas fa-ruler-combined mr-1"></i> ${p.area} m²</span>
+            </div>
+            <div class="flex justify-between items-center">
+              <span class="text-xl font-bold text-primary">${formatPrice(p.price)}</span>
+              <button onclick="openModal(${p.id})" class="text-primary font-semibold hover:underline text-sm">Ver detalle →</button>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function applyFilters() {
+      const location = document.getElementById('searchLocation').value.toLowerCase();
+      const type = document.getElementById('searchType').value;
+      const maxPrice = document.getElementById('searchPrice').value;
+      const bedrooms = document.getElementById('filterBedrooms').value;
+      const bathrooms = document.getElementById('filterBathrooms').value;
+      const sort = document.getElementById('sortBy').value;
+
+      let filtered = properties.filter(p => {
+        if (location && !p.location.toLowerCase().includes(location)) return false;
+        if (type && p.type !== type) return false;
+        if (maxPrice && p.price > Number(maxPrice)) return false;
+        if (bedrooms && p.bedrooms < Number(bedrooms)) return false;
+        if (bathrooms && p.bathrooms < Number(bathrooms)) return false;
+        return true;
+      });
+
+      if (sort === 'price-asc') filtered.sort((a, b) => a.price - b.price);
+      if (sort === 'price-desc') filtered.sort((a, b) => b.price - a.price);
+
+      renderProperties(filtered);
+    }
+
+    function toggleFavorite(id, event) {
+      if (event) event.stopPropagation();
+      if (favorites.includes(id)) {
+        favorites = favorites.filter(f => f !== id);
+      } else {
+        favorites.push(id);
+      }
+      localStorage.setItem('inmueblesve_favorites', JSON.stringify(favorites));
+      updateFavCount();
+      applyFilters();
+    }
+
+    function updateFavCount() {
+      const count = document.getElementById('favCount');
+      if (favorites.length > 0) {
+        count.textContent = favorites.length;
+        count.classList.remove('hidden');
+      } else {
+        count.classList.add('hidden');
+      }
+    }
+
+    function openModal(id) {
+      const p = properties.find(x => x.id === id);
+      if (!p) return;
+      currentModalId = id;
+      document.getElementById('modalImage').src = p.image;
+      document.getElementById('modalTitle').textContent = p.title;
+      document.getElementById('modalLocation').textContent = p.location;
+      document.getElementById('modalPrice').textContent = formatPrice(p.price);
+      document.getElementById('modalDescription').textContent = p.description;
+      document.getElementById('modalFeatures').innerHTML = `
+        \( {p.bedrooms ? `<span><i class="fas fa-bed mr-2"></i> \){p.bedrooms} Hab</span>` : ''}
+        \( {p.bathrooms ? `<span><i class="fas fa-bath mr-2"></i> \){p.bathrooms} Baños</span>` : ''}
+        <span><i class="fas fa-ruler-combined mr-2"></i>${p.area} m²</span>
+      `;
+      document.getElementById('modalHeart').className = `fas fa-heart ${favorites.includes(id) ? 'text-red-500' : 'text-gray-400'}`;
+      document.getElementById('propertyModal').classList.remove('hidden');
+      document.getElementById('propertyModal').classList.add('flex');
+    }
+
+    function closeModal() {
+      document.getElementById('propertyModal').classList.add('hidden');
+      document.getElementById('propertyModal').classList.remove('flex');
+    }
+
+    function toggleFavoriteFromModal() {
+      if (currentModalId) toggleFavorite(currentModalId);
+      document.getElementById('modalHeart').className = `fas fa-heart ${favorites.includes(currentModalId) ? 'text-red-500' : 'text-gray-400'}`;
+    }
+
+    renderProperties();
+    updateFavCount();
+  </script>
+</body>
+</html>
